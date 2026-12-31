@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mofu Studio · Anime creature creator</title>
-<meta name="description" content="Design a 3D beast in your browser. Style its armor, preview its movement and export an animated GLB for Blender or a game.">
+<meta name="description" content="Design 3D creatures for your game. Use the browser editor or your own AI agent to turn a project file into an animated GLB.">
 <meta property="og:title" content="Mofu Studio · 3D anime creature editor">
-<meta property="og:description" content="Customize 18 creatures, animate them, and export a rigged GLB in your browser.">
+<meta property="og:description" content="Make animated 3D creatures for your game in the browser or with your own AI agent.">
 <meta property="og:image" content="trailer.jpg">
 <link rel="icon" href="mark.svg"><link rel="preload" href="type.woff2" as="font" crossorigin><link rel="stylesheet" href="home.css">
 <style>
@@ -27,9 +27,22 @@ body:has(dialog[open]){overflow:hidden}
 footer div{flex-wrap:wrap}
 @media(max-width:900px){.actions{gap:8px}.actions .btn{padding:15px 14px;gap:7px}}
 @media(max-width:370px){.actions .btn{font-size:.88rem;padding:14px 11px}.actions svg{width:14px}}
+#agents{display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-top:1px solid var(--line);align-items:center}
+#agents .brief p{max-width:30em}
+#agents .actions{display:flex;flex-wrap:wrap}
+#agents .btn{padding:16px 21px}
+.recipe{background:linear-gradient(130deg,#13263c,#0f1d31);border:1px solid #35516a;border-radius:22px;padding:clamp(20px,3vw,44px);min-width:0}
+.recipe small{font-size:.9rem;letter-spacing:.03em;color:#9bb4cd}
+.recipe blockquote{font-size:clamp(1.23rem,1.83vw,1.8rem);margin:15px 0 24px;font-weight:750;line-height:1.36;color:#f1f8ff}
+.recipe .result{display:flex;align-items:center;padding-top:21px;border-top:1px solid #35516a;gap:19px}
+.result img{width:70px;height:70px;object-fit:cover;border-radius:17px;background:#203452}
+.result b{display:block;font-size:1.37rem;color:var(--green)}
+.recipe span{color:#c3d6ec}
+#agents .brief small{display:block;margin-top:18px;color:#aac2d4;font-size:.92rem;line-height:1.55}
+@media(max-width:880px){#agents{grid-template-columns:1fr;gap:24px}#agents .btn{font-size:.91rem;padding:14px 15px}}
 </style></head><body>
 <header class="wrap"><a class="brand" href="./" aria-label="Mofu Studio home"><img src="mark.svg" alt="">Mofu&nbsp;<b>Studio</b></a>
-<nav><a href="#beasts">Bestiary</a><a href="sky.html">Sky Run</a><a href="#guide">Export guide</a></nav>
+<nav><a href="#beasts">Bestiary</a><a href="#agents">AI agents</a><a href="sky.html">Sky Run</a><a href="#guide">Export guide</a></nav>
 <a class="btn small" href="studio.html">Open studio</a></header>
 <main>
 <section id="intro">
@@ -37,7 +50,7 @@ footer div{flex-wrap:wrap}
 <div class="wrap inner">
 <div class="lede">
 <h1>Build your own<br><em>anime beast.</em></h1>
-<p>Start with one of 18 creatures. Fit armor, light up its markings and choose its moves. Export a rigged GLB straight from your browser.</p>
+<p>Create a creature for your game in the browser or with your own AI agent. Export a rigged GLB with animations and glowing effects.</p>
 <div class="actions"><a class="btn" href="studio.html?beast=0">Customize Rai</a><button id="watch" type="button" class="btn ghost" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" fill="currentColor"/></svg>Trailer <span>0:32</span></button></div>
 </div>
 <div class="caption"><button id="play" aria-label="Pause flight"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><span><strong>Rai</strong> &nbsp; / &nbsp; Sky serpent</span></div>
@@ -48,6 +61,14 @@ footer div{flex-wrap:wrap}
 <div class="switch" role="group" aria-label="Collection"><button aria-pressed="true" id="base">Beasts</button><button id="pets" aria-pressed="false">Companions</button><button id="recent" aria-pressed="false">My designs</button></div></div>
 <div id="cards" class="cards"></div>
 </section>
+<section id="agents" class="wrap section">
+<div class="brief"><div class="label">Agent kit</div><h2>Use your own<br>AI agent</h2>
+<p>Give your agent a saved creature to edit as JSON. Open the result in the studio, or let an agent with local command access export the GLB directly into your game project.</p>
+<div class="actions"><a class="btn" href="mofu-agent.zip" download="Mofu Agent Kit.zip">Get agent kit ↓</a><a class="btn ghost" href="aster.glb" download="Aster.glb">Try Aster ↓</a></div>
+<small>The local exporter uses Node.js 20+ and Chrome. The kit includes the offline editor, a sample project and setup instructions.</small></div>
+<div class="recipe"><small>Example prompt for your agent</small>
+<blockquote>“Make a copy of Aster with gold armor and a violet sash. Export a Mobile GLB with the flight animation and report the joint count.”</blockquote>
+<div class="result"><img src="Rai.webp" alt=""><div><b>Aster.glb</b><span>79 joints · 13 clips · 2.97 MB</span></div></div></div></section>
 <section id="guide" class="wrap section">
 <div class="brief"><div class="label">Export guide</div><h2>From the editor<br>to your game</h2>
 <p>Fly Imperial Rai in <a href="sky.html">Sky Run</a>. His Mobile rig carries all 13 clips, glowing trails and five fitted pieces in 2.97 MB.</p>
@@ -55,7 +76,8 @@ footer div{flex-wrap:wrap}
 <a class="btn ghost" href="rai-mobile.glb" download="Rai Imperial Mobile.glb">Mobile GLB ↓</a></div>
 <p style="font-size:1rem"><a style="color:var(--green);text-decoration:underline" href="rai.glb" download="Mofu_Rai.glb">Download Rai with the full Studio rig</a></p></div>
 <div class="faq">
-<details open><summary>What can I change on the new beasts?</summary><p>Open <a href="studio.html?beast=6">Kiri</a> and try longer scythes in Body, then spread his glass wings in Powers. For <a href="studio.html?beast=8">Pico</a>, choose a shell pattern, set the opening and try a different crest in Head. All six new forms share these parts.</p></details>
+<details open><summary>How do I bring a creature into my game?</summary><p>Choose Animated GLB and import the file into a game project with glTF 2.0 skinning and animation support. Place the model in a scene and play an embedded clip such as Idle or Flight. Check the scale, add collision shapes and connect your movement controller. Enable bloom for a soft glow.</p></details>
+<details><summary>What can I change on the new beasts?</summary><p>Open <a href="studio.html?beast=6">Kiri</a> and try longer scythes in Body, then spread his glass wings in Powers. For <a href="studio.html?beast=8">Pico</a>, choose a shell pattern, set the opening and try a different crest in Head. All six new forms share these parts.</p></details>
 <details><summary>How does armor fit around accessories?</summary><p>All 18 templates fit gear to the body. Try <a href="studio.html?beast=2&amp;outfit=Moonlit">Haku in Moonlit</a>. In Items, keep gear on while switching templates, then preview Dash in Clips. Cuffs replace wrist plates and can adjust the stance. Exported clips include the fitting adjustments.</p></details>
 <details><summary>How do I equip an animal?</summary><p>Open Items to choose Lamellar, Plume or Crystal shoulder armor. Add a headpiece, charm, cuffs and streamers. Start with Imperial or Moonlit, then change the size, colors and gem glow. Pendants and streamers follow the animation.</p></details>
 <details><summary>Can I choose which clips to export?</summary><p>In Clips, play a motion or drag the timeline. Check the moves you need and choose Export selected clips. Each animal has 11 shared clips. Rai’s serpent form and any of the six new beasts with wings add Flight and Dive.</p></details>
@@ -70,7 +92,7 @@ footer div{flex-wrap:wrap}
 <div><strong id="movieTitle">Trailer <span>· 0:32</span></strong><button type="button" id="audioToggle">Sound on</button><a href="trailer.mp4" id="saveMovie" download="Mofu Studio Trailer.mp4" aria-label="Download trailer" title="Download trailer">↓</a><button type="button" id="dismiss" aria-label="Close trailer" autofocus>×</button></div>
 <video id="reel" muted preload="none" playsinline controls poster="trailer.jpg" aria-label="Mofu Studio trailer with instrumental music and on-screen text"><source src="trailer.mp4" type="video/mp4"><a href="trailer.mp4">Download trailer</a></video>
 </dialog>
-<footer class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="">Mofu&nbsp;<b>Studio</b></a><div><a href="studio.html" download="Mofu Studio.html">Offline editor</a><a href="sky.html">Sky Run</a><a href="#guide">Export guide</a></div></footer>
+<footer class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="">Mofu&nbsp;<b>Studio</b></a><div><a href="studio.html" download="Mofu Studio.html">Offline editor</a><a href="#agents">Agent kit</a><a href="sky.html">Sky Run</a><a href="#guide">Export guide</a></div></footer>
 <script>
 const $=s=>document.querySelector(s),vid=$('video'),play=$('#play');
 function icon(){play.setAttribute('aria-label',vid.paused?'Play flight':'Pause flight');play.querySelector('path').setAttribute('d',vid.paused?'M6 3L21 12L6 21Z':'M6 4h4v16H6zm8 0h4v16h-4z')}
