@@ -1,10 +1,27 @@
 # Mofu Studio
 
-Build a stylized 3D creature in your browser, try its moves and take a rigged GLB into a game. Start with 12 beasts or six companions. Change a silhouette, switch an outfit between species and choose which animation clips to keep.
+Create animated 3D creatures for your own game in the browser or with your own AI agent. Start with 12 beasts or six companions. Change a silhouette, switch an outfit between species and choose which animation clips to keep.
 
 [Watch the 32-second trailer](site/trailer.mp4) · [Try a Mobile GLB](site/rai-mobile.glb) · [Inspect the Blender shapes](docs/Regalia.blend)
 
 ![Haku wearing the Moonlit outfit in the creature editor](docs/editor.jpg)
+
+## Use your own AI agent
+
+Send a copy of a saved `.animal.json` to an agent that can edit files. Reopen the edited project in the studio. An agent that can run local commands can also write an animated GLB directly to your project and return a JSON report of the rig, clips and materials.
+
+[Get the standalone agent kit](site/mofu-agent.zip) · [Read the local export guide](agent/README.md) · [Inspect Aster’s GLB](site/aster.glb)
+
+After building the editor, run this from the repository root with Chrome installed.
+
+```sh
+npm ci --prefix agent --ignore-scripts
+node agent/export.cjs --input agent/Aster.animal.json --out exports/Aster.glb --preset Mobile
+```
+
+## Put it in your game
+
+Use a game engine or importer with animated, skinned glTF 2.0 support. Add the GLB to your project, place the model in a scene and connect the embedded clips to your animation controller. Set scale and collision shapes in the target game. Turn on bloom for a soft halo.
 
 ## Run locally
 
