@@ -1,20 +1,21 @@
-# Mofu Studio v1.0.0
+# Mofu Studio v1.0.0 · Make your first animated game creature
 
-Create a creature for your game in the browser or with your own AI agent. Import the rigged GLB into a project with animated glTF 2.0 support.
+Start by changing a dragon and flying it through a ring. You can try that before installing a game engine or setting up an AI agent.
 
-- Choose from 12 beasts and six companions. Rai has a long serpent form and a Guardian form.
-- Carry armor, a headpiece, a charm, cuffs and ribbons between templates.
-- Try 11 shared actions, plus Flight and Dive on supported rigs.
-- Export Studio, Game or Mobile GLBs with emissive markings and animated energy trails.
+## First flight on the website
 
-## Use your own AI agent
+Choose **Start with Rai**, then **Items → Moonlit**. Look for silver armor and purple ribbons. Choose **Export → Play in Sky Run → Start flight**. Drag up or down through a ring. Pause and choose **Edit in Mofu Studio** to keep building.
 
-Give a file-editing agent a copy of a saved project. If it can run local commands, use the Agent Kit to export a GLB straight to your game folder. The kit includes a sample recipe, offline editor and instructions for Node.js 20+ and Chrome. Try Aster.glb to inspect a real export.
+## Starting with downloads
 
-## First flight
+Open the standalone editor HTML in Chrome or Edge. Choose **Open** and load Aster.glb. Change one piece of armor. Choose **Export → Animated GLB → Mobile → Download GLB** to save your version.
 
-Open the standalone editor in a WebGL 2 browser. Select Rai, equip Imperial, preview Flight and export a Mobile GLB. Import the result into Blender or try it in Sky Run on the website.
+The standalone editor works offline. The website ZIP includes the gallery, trailer and Sky Run. See START_HERE.md for local setup.
 
-The Imperial Rai Mobile sample includes 13 actions, 79 joints and two materials. Use bloom in your viewer for soft halos. Check custom proportions in motion, especially near horns, wings and moving cuffs.
+## Bring it into your own game
 
-The website ZIP contains the editor, all 18 starting designs, sample GLBs, the trailer and Sky Run. Serve the extracted folder over HTTP for the complete experience. The standalone HTML editor also works offline.
+A GLB holds the creature, colors and animations together. Import it into a project that supports animated glTF 2.0 and play Flight. Set the scale, collision shape and controls in your game. Turn on bloom for soft halos.
+
+## Try your own AI agent
+
+Use **Save** to get an editable project. Ask a file-editing agent to change one color in a copy. For agents with command access, the optional Agent Kit can also export directly into your game folder. Its setup guide uses Node.js 20+ and Chrome.

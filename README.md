@@ -6,6 +6,12 @@ Create animated 3D creatures for your own game in the browser or with your own A
 
 ![Haku wearing the Moonlit outfit in the creature editor](docs/editor.jpg)
 
+## Your first flight
+
+**New to game development?** [Start here](START_HERE.md). On the website, choose **Start with Rai → Items → Moonlit**. Look for silver armor, then select **Export → Play in Sky Run → Start flight**. Steer through one ring. You can do this before installing tools or writing any code.
+
+To try the editor by itself, download the standalone HTML from the release and open it in Chrome or Edge. If you’re working from source, follow [Run locally](#run-locally).
+
 ## Use your own AI agent
 
 Send a copy of a saved `.animal.json` to an agent that can edit files. Reopen the edited project in the studio. An agent that can run local commands can also write an animated GLB directly to your project and return a JSON report of the rig, clips and materials.
