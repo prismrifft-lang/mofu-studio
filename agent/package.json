@@ -1,0 +1,9 @@
+{
+  "name": "mofu-agent-export",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "1.56.1"
+  }
+}
