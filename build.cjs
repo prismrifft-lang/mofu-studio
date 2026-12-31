@@ -1,0 +1,15 @@
+const fs=require('fs');
+const read=f=>fs.readFileSync(f,'utf8');
+const esbuild=require('esbuild');
+fs.mkdirSync('dist',{recursive:true});
+fs.cpSync('site','dist',{recursive:true});
+esbuild.buildSync({entryPoints:['src/sky.js'],bundle:true,minify:true,legalComments:'none',outfile:'dist/sky.js'});
+const result=esbuild.buildSync({entryPoints:['src/app.js'],bundle:true,minify:true,legalComments:'none',write:false});
+const font=fs.readFileSync('node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2').toString('base64');
+const css=read('src/styles.css').replace('FONTDATA',font)+read('src/myth.css');
+const notices=read('LICENSE')+'\n\n'+read('THIRD_PARTY_NOTICES.txt');
+fs.copyFileSync('LICENSE','dist/license.txt');
+fs.copyFileSync('THIRD_PARTY_NOTICES.txt','dist/credits.txt');
+fs.copyFileSync('node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2','dist/type.woff2');
+const html=read('src/index.html').replace('/*STYLE*/',()=>css).replace('/*BUNDLE*/',()=>result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')).replace('</body>',()=>'<template id="notices">'+notices.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</template></body>');
+fs.writeFileSync('dist/studio.html',html.replace('STORMDATA',fs.readFileSync('src/Storm.jpg').toString('base64')));

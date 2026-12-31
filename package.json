@@ -1,0 +1,22 @@
+{
+  "name": "mofu-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "lucide": "0.544.0",
+    "@fontsource-variable/nunito": "5.2.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  },
+  "description": "Design, equip and animate stylized creatures in a browser. Export rigged GLBs for Blender and game engines.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

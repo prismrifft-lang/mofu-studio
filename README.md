@@ -1,0 +1,46 @@
+# Mofu Studio
+
+Build a stylized 3D creature in your browser, try its moves and take a rigged GLB into a game. Start with 12 beasts or six companions. Change a silhouette, switch an outfit between species and choose which animation clips to keep.
+
+[Watch the 32-second trailer](site/trailer.mp4) · [Try a Mobile GLB](site/rai-mobile.glb) · [Inspect the Blender shapes](docs/Regalia.blend)
+
+![Haku wearing the Moonlit outfit in the creature editor](docs/editor.jpg)
+
+## Run locally
+
+Use Node.js 20 or newer and npm. From the repository root, run
+
+```sh
+npm ci
+npm run build
+npm test
+python -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local site](http://127.0.0.1:8080/). Any static HTTP server can serve the contents of `dist/`. For the standalone editor, open `dist/studio.html` in a WebGL 2 browser. Everything the editor needs is inside that file. The landing page and Sky Run use separate media files.
+
+## Try a first export
+
+1. Open Haku and select **Items → Moonlit**. Leave **Keep gear when switching templates** on, then switch to Kiri.
+2. Preview **Roar** and **Dash** under **Clips**. Inspect the wings, headpiece and cuffs from more than one angle.
+3. Select a set of clips, choose **Export → Animated GLB**, and pick a preset. Save the editable project as well.
+4. In Blender, import the GLB, select the armature and choose an action. Enable bloom or compositor glare for a soft halo. The emissive markings and animated trail geometry travel with the rig. The storm backdrop and preview outlines stay in the editor.
+
+| Preset | Intended use |
+| --- | --- |
+| Studio | Detailed geometry for close-ups and editing |
+| Game | Simplified geometry with the full rig |
+| Mobile | Fewer joints and animation sampled at 15 fps |
+
+The bundled Imperial Rai Mobile example is 2,965,652 bytes with 15,563 triangles, two materials, 79 joints and 13 clips. Load it in Sky Run to try Flight. Stats vary with the design and selected clips.
+
+## How it works
+
+- `src/animal.js`, `src/beast.js` and `src/serpent.js` build the bodies and rigs.
+- `src/armor.js`, `src/fittings.js` and `src/wardrobe.js` fit accessories around the current body and drive the moving pieces.
+- `src/moves.js`, `src/energy.js` and `src/export.js` handle motion, light effects and GLB export.
+- `site/` contains the landing page, sample models and trailer. `src/sky.js` powers the flight demo.
+
+The [fit test notes](docs/fit-checks.md) explain the sampled Blender checks, exclusions and remaining limits. The automated package tests check both example GLBs and the generated site. They do not run the full Blender sampling pass.
+
+Designs are stored in the current browser. Save a project file before clearing site data or switching devices.
