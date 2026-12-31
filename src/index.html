@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mofu Studio • Anime animal creator</title><style>/*STYLE*/</style></head>
+<body>
+<header>
+ <div class="logo"><svg viewBox="0 0 52 50" width="45" height="45" fill="none" aria-hidden="true"><path d="M4 28Q1 17 5 4Q6 1 10 3L21 10Q26 9 31 10L43 3Q48 1 48 6Q51 15 48 28L50 30Q49 37 32 45Q26 48 20 45Q5 38 2 30Z" fill="#ff704d"/><path d="M8 9L15 14 8 19ZM44 9L37 14 44 19Z" fill="#873f42"/><path d="M6 29Q15 24 26 34Q36 24 46 29Q41 39 26 43Q11 38 6 29Z" fill="#fff6df"/><path d="M22 33Q26 31 30 33Q28 37 26 37T22 33Z" fill="#402731"/><path d="M14 25Q16 21 19 25M33 25Q36 21 38 25" stroke="#402731" stroke-width="2.7" stroke-linecap="round"/></svg><strong>Mofu<span> Studio</span></strong></div>
+ <div class="project"><button id="rename" title="Rename animal"><span id="name"></span><i data-i="Pencil"></i></button><span class="saved" id="saved"></span></div>
+ <div class="spacer"></div>
+ <div class="history"><button id="undo" title="Undo (Ctrl Z)"><i data-i="Undo2"></i></button><button id="redo" title="Redo (Ctrl Y)"><i data-i="Redo2"></i></button></div>
+ <button id="shelf" title="My designs" aria-label="My designs"><i data-i="FileJson"></i><span>My designs</span></button><button id="open" title="Open project"><i data-i="FolderOpen"></i><span>Open</span></button><button id="save" title="Save editable project (Ctrl S)"><i data-i="Save"></i><span>Save</span></button>
+ <button id="export" class="hot"><i data-i="Download"></i>Export<i data-i="ChevronDown"></i></button>
+</header>
+<main>
+ <aside id="library">
+  <div id="collection" class="options"></div>
+  <div class="title"><h2>Species</h2><div id="count">6</div></div>
+  <div id="species"></div>
+  <section id="build"></section>
+  <div class="spacer"></div>
+  <button id="randomize"><i data-i="Dices"></i>Randomize</button>
+ </aside>
+ <article id="stage" aria-label="Interactive 3D preview">
+  <div id="backplate"><img id="plateImage" alt="" src="data:image/jpeg;base64,STORMDATA" hidden></div>
+  <div class="dots"></div>
+  <div id="viewport"></div>
+  <div id="stars"><b></b><b></b><b></b><b></b></div>
+  <div class="stage-top">
+   <button id="viewMenu" class="float"><i data-i="Box"></i><span id="viewLabel">3D View</span><i data-i="ChevronDown"></i></button>
+   <div class="spacer"></div>
+   <button id="scene" class="float" title="Backdrop and shading"><i data-i="SunMedium"></i></button>
+   <button id="focus" class="float" title="Reset camera (F)"><i data-i="Scan"></i></button>
+   <button id="expand" class="float" title="Toggle full preview"><i data-i="Maximize2"></i></button>
+  </div>
+  <div id="dock" class="float">
+   <button id="play" title="Play or pause (Space)"></button><button id="motion" title="Choose animation"><span id="motionLabel">Idle</span><i data-i="ChevronDown"></i></button>
+   <em></em><button id="spin" title="Spin preview"><i data-i="Rotate3d"></i></button><em></em>
+   <button id="minus" title="Zoom out"><i data-i="Minus"></i></button><button id="zoom" title="Reset zoom">100%</button><button id="plus" title="Zoom in"><i data-i="Plus"></i></button>
+  </div>
+  <div id="hint"><i data-i="MousePointer2"></i>Drag to rotate<span>·</span><i data-i="Mouse"></i>Scroll to zoom</div>
+ </article>
+ <aside id="editor">
+  <div class="title"><h2>Customize</h2><button id="reset" title="Reset this tab to the species defaults"><i data-i="RotateCcw"></i>Reset</button></div>
+  <nav id="tabs"></nav>
+  <div id="detail"></div>
+ </aside>
+</main>
+<div id="mobile"><button data-panel="species"><i data-i="PawPrint"></i>Species</button><button data-panel="model"><i data-i="Box"></i>Preview</button><button data-panel="detail"><i data-i="SlidersHorizontal"></i>Customize</button></div>
+<div id="pop" hidden></div><dialog id="dialog"></dialog><input type="file" accept=".json,.glb" id="file" hidden>
+<div id="toast" role="status"></div>
+<script>/*BUNDLE*/</script>
+</body></html>
