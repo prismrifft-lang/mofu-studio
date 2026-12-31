@@ -1,3 +1,5 @@
+import {valid,clipsFor} from './data.js';
+import {glb as buildGameFile} from './export.js';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const $=s=>document.querySelector(s),play=$('#start'),pause=$('#pause'),hud=$('#hud'),box=$('#overlay'),screen=$('#run');
@@ -145,5 +147,17 @@ function tick(now){
  hud.textContent='Rings  '+points+' / '+limit+(t-lastHit<.84?(tip?'   ·   +1':'   ·   Miss'):'');
  if(count===limit&&t-lastHit>.74){panel(points===limit?'Perfect flight':'Run complete','You caught '+points+' of 12 rings. Try a different silhouette with Load GLB.','Fly again')}
 }
-load();requestAnimationFrame(tick)
-
+async function launchGame(){
+ if(!location.hash.startsWith('#project='))return load();
+ try{
+   const settings=valid(JSON.parse(decodeURIComponent(location.hash.slice(9))));
+   play.disabled=true;play.textContent='Preparing your creature…';
+   const model=await buildGameFile(settings,clipsFor(settings),'Mobile');
+   if(stamp)return;
+   await load(new File([model],settings.name+'.glb',{type:'model/gltf-binary'}))
+ }catch{
+   await load();
+   panel('Try again','We could not open that design. Load your exported GLB or fly with Rai.','Fly with Rai')
+ }
+}
+launchGame();requestAnimationFrame(tick)

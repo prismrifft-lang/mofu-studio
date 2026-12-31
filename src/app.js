@@ -351,6 +351,7 @@ document.addEventListener('click',e=>{
    if(action==='motion'){if(val==='Animation library'){tab='Clips';ui();mobile('detail');$('#editor').scrollTop=0}else view.setClip(val)}
    if(action==='view'){view.auto=false;view.setView(...({'3D View':[],Front:[0,.035],Side:[Math.PI/2,.035],Back:[Math.PI,.035],Gameplay:[.75,.62]})[val]);$('#viewLabel').textContent=val}
    if(action==='output'){
+    if(val==='Play in Sky Run'){location.href='sky.html#project='+encodeURIComponent(JSON.stringify(p));return}
     if(val==='PNG image')modal('Export PNG','<p>2048 × 2048 pixels with the current pose, camera angle and outline.</p><label class="toggle">Transparent background<input type="checkbox" checked id="clear"></label>','Download PNG',()=>output(val,!$('#clear').checked));
     else exportDialog(val)
    }
@@ -375,7 +376,7 @@ document.addEventListener('click',e=>{
  case 'expand':expand();break;
  case 'scene':menu(b,studio());break;
  case 'viewMenu':menu(b,entries(['3D View','Front','Side','Back','Gameplay'],'view',$('#viewLabel').textContent));break;
- case 'export':menu(b,entries([['Animated GLB','FileBox',clipsFor(p).length+' clips · Studio, Game or Mobile'],['PNG image','Image','High-resolution illustration'],['Cast kit','Package','Character gallery ZIP']],'output'));break
+ case 'export':menu(b,entries([...(location.protocol.startsWith('http')?[['Play in Sky Run','Play','Try your creature in a game']]:[]),['Animated GLB','FileBox',clipsFor(p).length+' clips · Studio, Game or Mobile'],['PNG image','Image','High-resolution illustration'],['Cast kit','Package','Character gallery ZIP']],'output'));break
  }
 });
 window.addEventListener('resize',close);
@@ -392,4 +393,3 @@ window.addEventListener('keydown',e=>{
  if(key==='f')$('#focus').click()
 });
 mobile('model');ui();sync();redraw();view.setView();sync();
-
