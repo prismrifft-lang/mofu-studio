@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mofu Studio · Anime creature creator</title>
+<meta name="description" content="Design a 3D beast in your browser. Style its armor, preview its movement and export an animated GLB for Blender or a game.">
+<meta property="og:title" content="Mofu Studio · 3D anime creature editor">
+<meta property="og:description" content="Customize 18 creatures, animate them, and export a rigged GLB in your browser.">
+<meta property="og:image" content="trailer.jpg">
+<link rel="icon" href="mark.svg"><link rel="preload" href="type.woff2" as="font" crossorigin><link rel="stylesheet" href="home.css">
+<style>
+#beasts .switch{max-width:100%;flex-wrap:wrap}
+#beasts .switch button{white-space:nowrap}
+.card[class*="beast1"]:is(.beast12,.beast13,.beast14,.beast15,.beast16,.beast17){background:radial-gradient(ellipse at 35% 22%,#4b495d,#202639);isolation:isolate}
+.card:is(.beast12,.beast13,.beast14,.beast15,.beast16,.beast17) img{object-fit:contain;object-position:center 8%}
+@media(max-width:710px){#beasts .row{flex-wrap:wrap;gap:15px}#beasts .switch{display:flex;padding:4px;gap:2px}#beasts .switch button{font-size:.842rem;padding:8px 9px}}
+#watch span{font-weight:650;opacity:.74;font-variant-numeric:tabular-nums;font-size:.9em}
+.actions{flex-wrap:wrap}
+#cinema{margin:auto;border-radius:18px;border:1px solid #82f4ec40;padding:0;width:min(94vw,1160px);background:#0d192c;color:#f7fbff;box-shadow:0 14px 104px #0009}
+#cinema::backdrop{background:#020915db;backdrop-filter:blur(7px)}
+#cinema video{display:block;object-fit:contain;height:auto;aspect-ratio:16/9;max-height:calc(95dvh - 68px);mask-image:none;background:#050d1a}
+#cinema div{display:flex;justify-content:space-between;align-items:center;padding:9px 11px 9px 19px;font-size:1.05rem}
+#cinema button{height:40px;width:40px;font-size:27px;line-height:1;border-radius:50%;background:#ffffff12}
+#cinema #audioToggle{margin-left:auto;width:auto;height:36px;background:#65efdb;color:#081628;padding:0 14px;white-space:nowrap;border-radius:18px;font-weight:900;font-size:.88rem}
+#cinema #saveMovie{display:grid;place-content:center;font-size:1.4rem;min-width:42px;height:40px}
+@media(max-width:500px){#cinema #movieTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:94px;font-size:.94rem}#cinema div{padding:7px 7px 7px 12px}#cinema #audioToggle{padding:0 10px;font-size:.8rem}}
+#cinema button:hover{color:#70f2e1;background:#315060}
+body:has(dialog[open]){overflow:hidden}
+footer div{flex-wrap:wrap}
+@media(max-width:900px){.actions{gap:8px}.actions .btn{padding:15px 14px;gap:7px}}
+@media(max-width:370px){.actions .btn{font-size:.88rem;padding:14px 11px}.actions svg{width:14px}}
+</style></head><body>
+<header class="wrap"><a class="brand" href="./" aria-label="Mofu Studio home"><img src="mark.svg" alt="">Mofu&nbsp;<b>Studio</b></a>
+<nav><a href="#beasts">Bestiary</a><a href="sky.html">Sky Run</a><a href="#guide">Export guide</a></nav>
+<a class="btn small" href="studio.html">Open studio</a></header>
+<main>
+<section id="intro">
+<div class="film"><video playsinline muted loop autoplay poster="cover.webp" aria-label="Rai flying over the storm lake with cyan trails" src="flight.mp4"></video></div>
+<div class="wrap inner">
+<div class="lede">
+<h1>Build your own<br><em>anime beast.</em></h1>
+<p>Start with one of 18 creatures. Fit armor, light up its markings and choose its moves. Export a rigged GLB straight from your browser.</p>
+<div class="actions"><a class="btn" href="studio.html?beast=0">Customize Rai</a><button id="watch" type="button" class="btn ghost" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" fill="currentColor"/></svg>Trailer <span>0:32</span></button></div>
+</div>
+<div class="caption"><button id="play" aria-label="Pause flight"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><span><strong>Rai</strong> &nbsp; / &nbsp; Sky serpent</span></div>
+</div>
+</section>
+<section id="beasts" class="wrap section">
+<div class="row"><div><div class="label">Bestiary</div><h2>Choose your beast</h2></div>
+<div class="switch" role="group" aria-label="Collection"><button aria-pressed="true" id="base">Beasts</button><button id="pets" aria-pressed="false">Companions</button><button id="recent" aria-pressed="false">My designs</button></div></div>
+<div id="cards" class="cards"></div>
+</section>
+<section id="guide" class="wrap section">
+<div class="brief"><div class="label">Export guide</div><h2>From the editor<br>to your game</h2>
+<p>Fly Imperial Rai in <a href="sky.html">Sky Run</a>. His Mobile rig carries all 13 clips, glowing trails and five fitted pieces in 2.97 MB.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" id="imperial" href="studio.html?beast=0&amp;outfit=Imperial">Edit Imperial Rai</a>
+<a class="btn ghost" href="rai-mobile.glb" download="Rai Imperial Mobile.glb">Mobile GLB ↓</a></div>
+<p style="font-size:1rem"><a style="color:var(--green);text-decoration:underline" href="rai.glb" download="Mofu_Rai.glb">Download Rai with the full Studio rig</a></p></div>
+<div class="faq">
+<details open><summary>What can I change on the new beasts?</summary><p>Open <a href="studio.html?beast=6">Kiri</a> and try longer scythes in Body, then spread his glass wings in Powers. For <a href="studio.html?beast=8">Pico</a>, choose a shell pattern, set the opening and try a different crest in Head. All six new forms share these parts.</p></details>
+<details><summary>How does armor fit around accessories?</summary><p>All 18 templates fit gear to the body. Try <a href="studio.html?beast=2&amp;outfit=Moonlit">Haku in Moonlit</a>. In Items, keep gear on while switching templates, then preview Dash in Clips. Cuffs replace wrist plates and can adjust the stance. Exported clips include the fitting adjustments.</p></details>
+<details><summary>How do I equip an animal?</summary><p>Open Items to choose Lamellar, Plume or Crystal shoulder armor. Add a headpiece, charm, cuffs and streamers. Start with Imperial or Moonlit, then change the size, colors and gem glow. Pendants and streamers follow the animation.</p></details>
+<details><summary>Can I choose which clips to export?</summary><p>In Clips, play a motion or drag the timeline. Check the moves you need and choose Export selected clips. Each animal has 11 shared clips. Rai’s serpent form and any of the six new beasts with wings add Flight and Dive.</p></details>
+<details><summary>Which preset fits my game?</summary><p>Studio keeps every detail. Game simplifies geometry and keeps the full rig. Mobile also reduces the joint count and samples animation at 15 fps. Use each Mobile rig with its own clips. Check the live triangle, joint and material counts before downloading.</p></details>
+<details><summary>How do I save my design?</summary><p>Choose Save in the editor to download your editable .animal.json file. My designs holds up to 16 saved versions in this browser. Open a project file to continue on a different device.</p></details>
+<details><summary>How do I make a flying dragon?</summary><p>Choose Dragon, then Body and Serpent. Adjust Spine length, Body wave and Trail length. Under Powers, pick wings and an energy pattern. Select Flight in the motion menu. Choose Export and Animated GLB.</p></details>
+<details><summary>Where can I try my exported GLB?</summary><p>In <a href="sky.html">Sky Run</a>, choose Load GLB to pilot your own beast. The demo plays Flight if available and falls back to a ground motion for other animals. Your file stays in the browser.</p></details>
+<details><summary>How do I keep the glow in Blender?</summary><p>Import your GLB through File, Import, glTF 2.0. Choose the armature and select Flight in the Action Editor. Keep the emissive texture and strength on Game and Mobile exports. The trails are animated mesh geometry. For the halo, add a Glare node set to Bloom in the compositor. Keep materials, skinning and all actions enabled when you export.</p></details>
+</div></section>
+</main>
+<dialog id="cinema" aria-labelledby="movieTitle">
+<div><strong id="movieTitle">Trailer <span>· 0:32</span></strong><button type="button" id="audioToggle">Sound on</button><a href="trailer.mp4" id="saveMovie" download="Mofu Studio Trailer.mp4" aria-label="Download trailer" title="Download trailer">↓</a><button type="button" id="dismiss" aria-label="Close trailer" autofocus>×</button></div>
+<video id="reel" muted preload="none" playsinline controls poster="trailer.jpg" aria-label="Mofu Studio trailer with instrumental music and on-screen text"><source src="trailer.mp4" type="video/mp4"><a href="trailer.mp4">Download trailer</a></video>
+</dialog>
+<footer class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="">Mofu&nbsp;<b>Studio</b></a><div><a href="studio.html" download="Mofu Studio.html">Offline editor</a><a href="sky.html">Sky Run</a><a href="#guide">Export guide</a></div></footer>
+<script>
+const $=s=>document.querySelector(s),vid=$('video'),play=$('#play');
+function icon(){play.setAttribute('aria-label',vid.paused?'Play flight':'Pause flight');play.querySelector('path').setAttribute('d',vid.paused?'M6 3L21 12L6 21Z':'M6 4h4v16H6zm8 0h4v16h-4z')}
+vid.onpause=vid.onplay=icon;play.onclick=()=>vid.paused?vid.play():vid.pause();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.autoplay=false;vid.pause()}icon();
+const theater=$('#cinema'),reel=$('#reel');
+let resume=false;
+$('#watch').onclick=()=>{
+ resume=!vid.paused;vid.pause();theater.showModal();reel.muted=true;reel.currentTime=0;
+  reel.play().catch(()=>{});
+};
+const audioToggle=$('#audioToggle');
+reel.onvolumechange=()=>{audioToggle.textContent=reel.muted||!reel.volume?'Sound on':'Mute'};
+audioToggle.onclick=()=>{
+ if(!reel.volume){reel.volume=.8;reel.muted=false}
+ else reel.muted=!reel.muted;
+ if(reel.paused)reel.play().catch(()=>{});
+};
+$('#dismiss').onclick=()=>theater.close();
+theater.onclick=e=>{if(e.target===theater)theater.close()};
+theater.onclose=()=>{
+ reel.pause();reel.muted=true;reel.load();if(resume)vid.play().catch(()=>{});
+};
+const types=['Dragon','Qilin','Dire wolf','Spirit fox','Sky lion','Kelpie','Mantis','Jade titan','Hatchling','Sky crane','Dusk cat','Ember drake'],names=['Rai','Senka','Haku','Akari','Sol','Suiren','Kiri','Goro','Pico','Sayo','Yoru','Enma'];
+types.push('Fox','Cat','Bunny','Wolf','Red panda','Bear');
+names.push('Kiko','Mochi','Yuki','Sora','Beni','Kuma');
+function gallery(recent=false,pets=false){
+ $('#pets').setAttribute('aria-pressed',String(pets));
+ $('#recent').setAttribute('aria-pressed',String(recent));$('#base').setAttribute('aria-pressed',String(!recent&&!pets));const grid=$('#cards');grid.replaceChildren();
+ let items=(pets?[12,13,14,15,16,17]:[6,7,8,9,10,11,0,1,2,3,4,5]).map(i=>({name:names[i],species:types[i]}));
+ if(recent){items=[];try{items=JSON.parse(localStorage.getItem('mofu.designs.v1')||'[]')}catch{}
+ if(!Array.isArray(items)||!items.length){grid.innerHTML='<p>Choose My designs in the studio to keep a version here. <a href="studio.html">Open studio</a></p>';return}}
+ for(let [i,p] of items.entries()){
+   let card=document.createElement('a'),idx=types.indexOf(p.species);card.className='card beast'+idx;
+   if(idx>=6&&idx<12){card.classList.add('wild');if(!recent)card.setAttribute('data-tag','New')}
+   card.href=recent?'studio.html#project='+encodeURIComponent(JSON.stringify(p)):idx>=12?'studio.html?pet='+(idx-12):'studio.html?beast='+idx;
+   card.innerHTML='<img alt="" loading="eager"><div><strong></strong><small></small><span>Customize</span></div>';
+   card.querySelector('img').src=idx<0?'mark.svg':names[idx]+'.webp';card.querySelector('strong').textContent=p.name;
+   card.querySelector('small').textContent=recent?p.species+' · Saved design':idx===0?'Sky serpent':p.species;grid.append(card)
+ }
+}
+$('#pets').onclick=()=>gallery(false,true);$('#base').onclick=()=>gallery(false);$('#recent').onclick=()=>gallery(true);gallery();
+</script></body></html>

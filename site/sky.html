@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Run · Mofu Studio</title><link rel="stylesheet" href="home.css"><link rel="icon" href="mark.svg">
+<style>
+body{overflow:hidden;background:#0b1624 url(sky.jpg) center 48% /cover no-repeat}#run,canvas,#effects{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#run{background:linear-gradient(#031124c4,transparent 27%,transparent 72%,#06121ee3)}
+nav{display:flex;position:fixed;top:0;left:0;right:0;padding:24px 4%;z-index:3;justify-content:space-between}.brand{font-size:1.36rem}
+#hud{position:fixed;top:31px;width:100%;text-align:center;font-size:1.15rem;font-weight:900;color:#edffff;text-shadow:1px 1px 5px #061023}
+#help{position:fixed;bottom:20px;text-align:center;width:100%;pointer-events:none}
+#overlay{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
+#overlay[hidden]{display:none}aside{background:#081424ed;backdrop-filter:blur(12px);border:1px solid #8ed7dc47;border-radius:25px;padding:34px 38px;width:min(90%,430px);text-align:center;box-shadow:0 20px 80px #01142368;pointer-events:auto}
+h1{font-size:3.35rem}p{color:#d3e8f5;margin:18px auto 24px}aside button{width:100%}button:disabled{opacity:.55;cursor:wait}#load{cursor:pointer}
+#start{font-size:1.08rem}footer{border:0}#model{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--green);letter-spacing:.13em;font-size:.85rem;font-weight:900;text-transform:uppercase;margin-bottom:13px}
+#bar{display:flex;align-items:center;gap:9px}#back{margin-top:18px;display:inline-block;text-decoration:underline;text-underline-offset:4px}
+#pause{background:#0b1a2bbb;padding:11px 16px;border-radius:11px}#effects{pointer-events:none}
+@media(max-width:690px){#hud{top:82px;font-size:1rem}.brand{font-size:1.03rem}.brand img{width:30px}.btn.small{padding:10px 12px}#pause{padding:8px}#help{font-size:.85rem;bottom:18px;padding:0 10px}aside{padding:25px}}
+body{height:100dvh}#run{background:linear-gradient(#031124d9,#04112238 36%,#06121e33 64%,#06121ed9),url(sky.jpg) center 48%/cover no-repeat}
+</style></head>
+<body>
+<div id="run"></div><canvas id="effects"></canvas>
+<nav><a class="brand" href="./"><img src="mark.svg" alt="">Mofu&nbsp;<b>Studio</b></a><div id="bar"><button id="pause" hidden>Pause</button><button id="load" class="btn small">Load GLB</button><input type="file" id="pick" accept=".glb" hidden></div></nav>
+<div id="hud"></div>
+<div id="overlay"><aside><span id="model">Rai · Sky serpent</span><h1>Sky Run</h1><p id="message">Guide the glowing diamond through 12 golden rings. Drag up and down or use the arrow keys.</p><button id="start" class="btn" disabled>Loading Rai…</button><a id="back" href="studio.html?beast=0">Customize Rai</a></aside></div>
+<div id="help">Drag or use ↑ ↓ to steer &nbsp; · &nbsp; Space to pause</div>
+<script src="sky.js"></script></body></html>
